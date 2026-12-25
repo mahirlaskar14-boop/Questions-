@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haloalkanes & Haloarenes - 02 | Homework Discussion CBT (Yakeen NEET 3.0 2026)</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f0f3f8;
+    --text: #111827;
+    --text-muted: #4b5563;
+    --border: #d8e0eb;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --correct: #15803d;
+    --correct-bg: #ecfdf5;
+    --correct-border: #86efac;
+    --wrong: #b91c1c;
+    --wrong-bg: #fef2f2;
+    --wrong-border: #fca5a5;
+    --mark: #b45309;
+    --mark-bg: #fffbeb;
+    --mark-border: #fcd34d;
+    --accent: #6d28d9;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --svg-ink: #1e293b;
+    --svg-accent: #1d4ed8;
+    --svg-red: #b91c1c;
+    --svg-green: #15803d;
+    --svg-bg: #f8fafc;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1b2742;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2a3a5c;
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --correct: #4ade80;
+    --correct-bg: rgba(22, 163, 74, 0.16);
+    --correct-border: #22c55e;
+    --wrong: #f87171;
+    --wrong-bg: rgba(220, 38, 38, 0.16);
+    --wrong-border: #ef4444;
+    --mark: #fbbf24;
+    --mark-bg: rgba(217, 119, 6, 0.18);
+    --mark-border: #f59e0b;
+    --accent: #a78bfa;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --svg-ink: #e2e8f0;
+    --svg-accent: #60a5fa;
+    --svg-red: #f87171;
+    --svg-green: #4ade80;
+    --svg-bg: #0f172a;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; flex-direction: column; gap: 2px; min-width: 200px; }
+  .brand-title { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+  .stats-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stat-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  }
+  .stat-pill.correct { color: var(--correct); border-color: var(--correct-border); background: var(--correct-bg); }
+  .stat-pill.wrong { color: var(--wrong); border-color: var(--wrong-border); background: var(--wrong-bg); }
+  .stat-pill.acc { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 12px; border-radius: 10px;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  [data-theme="dark"] .btn.primary { color: #0b1120; }
+  .btn.primary:hover { background: var(--primary-hover); }
+  .btn.danger { color: var(--wrong); border-color: var(--wrong-border); background: var(--wrong-bg); }
+  .btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .btn.marked { background: var(--mark-bg); border-color: var(--mark-border); color: var(--mark); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .progress-wrap { height: 4px; width: 100%; background: var(--surface-2); overflow: hidden; display: flex; }
+  .progress-seg-correct { height: 100%; background: var(--correct); transition: width 0.25s ease; }
+  .progress-seg-wrong { height: 100%; background: var(--wrong); transition: width 0.25s ease; }
+
+  /* Main Workspace */
+  .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .search-box {
+    flex: 1 1 220px; position: relative;
+  }
+  .search-box input {
+    width: 100%; padding: 8px 12px 8px 34px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 0.85rem; outline: none;
+  }
+  .search-box input:focus { border-color: var(--primary); }
+  .search-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); pointer-events: none;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  [data-theme="dark"] .pill.active { color: #0b1120; }
+
+  /* Question Card */
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .q-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .q-num {
+    font-size: 0.85rem; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+    background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary);
+  }
+  .q-topic {
+    font-size: 0.75rem; font-weight: 700; padding: 4px 9px; border-radius: 8px;
+    background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);
+  }
+  .q-status {
+    font-size: 0.73rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  }
+  .q-status.ok { background: var(--correct-bg); color: var(--correct); border: 1px solid var(--correct-border); }
+  .q-status.bad { background: var(--wrong-bg); color: var(--wrong); border: 1px solid var(--wrong-border); }
+  .q-status.rev { background: var(--mark-bg); color: var(--mark); border: 1px solid var(--mark-border); }
+
+  .q-stem { font-size: 1.02rem; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .q-diagram {
+    margin: 12px 0 16px; padding: 12px; border-radius: 12px;
+    background: var(--svg-bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; overflow-x: auto;
+  }
+  .q-diagram svg { max-width: 100%; height: auto; display: block; }
+
+  /* Options */
+  .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 680px) { .options-grid { grid-template-columns: 1fr; } }
+
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+    padding: 12px 14px; border-radius: 12px;
+    background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text);
+    cursor: pointer; transition: all 0.15s ease; font-size: 0.93rem; font-weight: 500;
+  }
+  .opt-btn:hover:not(.locked) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.locked { cursor: default; }
+  .opt-key {
+    flex: 0 0 26px; height: 26px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  }
+  .opt-btn.selected-correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--text); }
+  .opt-btn.selected-correct .opt-key { background: var(--correct); border-color: var(--correct); color: #fff; }
+  .opt-btn.selected-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--text); }
+  .opt-btn.selected-wrong .opt-key { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+  .opt-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct-border); }
+  .opt-btn.reveal-correct .opt-key { background: var(--correct); border-color: var(--correct); color: #fff; }
+
+  /* Explanation Panel */
+  .exp-panel {
+    margin-top: 16px; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .exp-head {
+    padding: 10px 14px; font-size: 0.85rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--primary-soft); color: var(--primary); border-bottom: 1px solid var(--border);
+  }
+  .exp-body { padding: 14px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 12px; }
+  .exp-sec-title { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin-bottom: 4px; }
+  .exp-sec p { margin: 0; color: var(--text); }
+  .dist-list { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .dist-list li { color: var(--text-muted); }
+  .dist-list li strong { color: var(--text); }
+
+  /* Focus Mode Footer Nav */
+  .focus-nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 14px;
+  }
+  .kbd-hint { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+  kbd {
+    display: inline-block; padding: 1px 5px; font-size: 0.7rem; font-weight: 700;
+    border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  }
+
+  /* Navigator Drawer */
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48); z-index: 60;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); border-left: 1px solid var(--border);
+    z-index: 70; display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform 0.22s ease;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drawer-title { font-size: 0.95rem; font-weight: 800; }
+  .drawer-legend {
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
+  }
+  .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  .drawer-grid {
+    flex: 1; overflow-y: auto; padding: 14px 16px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-content: start;
+  }
+  .nav-tile {
+    height: 38px; border-radius: 9px; font-size: 0.8rem; font-weight: 800;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    cursor: pointer; position: relative; transition: all 0.12s ease;
+  }
+  .nav-tile:hover { border-color: var(--primary); }
+  .nav-tile.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+  .nav-tile.ok { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct); }
+  .nav-tile.bad { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong); }
+  .nav-tile.marked::after {
+    content: ""; position: absolute; top: 3px; right: 3px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--mark);
+  }
+
+  /* Custom Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 90;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(400px, 100%); background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .modal p { margin: 0 0 16px; font-size: 0.9rem; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  .empty-state {
+    text-align: center; padding: 48px 16px; color: var(--text-muted);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-title">Haloalkanes & Haloarenes — 02</div>
+      <div class="brand-sub">Homework Discussion CBT · Yakeen NEET 3.0 2026 (Yogesh Jain Sir)</div>
+    </div>
+
+    <div class="stats-row" id="statsRow">
+      <span class="stat-pill" id="statAttempted">Attempted: 0/95</span>
+      <span class="stat-pill correct" id="statCorrect">✓ 0</span>
+      <span class="stat-pill wrong" id="statWrong">✗ 0</span>
+      <span class="stat-pill acc" id="statAcc">Acc: 0%</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn" id="btnMode" title="Switch Focus / All Questions">All Qs Mode</button>
+      <button class="btn" id="btnDrawer" title="Open Q1–Q95 Navigator">Navigator (95)</button>
+      <button class="btn" id="btnTheme" title="Toggle Light/Dark Theme">🌙</button>
+      <button class="btn danger" id="btnReset" title="Reset All Progress">Reset</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-seg-correct" id="progCorrect" style="width:0%"></div>
+    <div class="progress-seg-wrong" id="progWrong" style="width:0%"></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by Q#, keyword, reagent, or topic (e.g. NBS, SNAr, 45)...">
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-filter="all">All (95)</button>
+      <button class="pill" data-filter="unattempted">Unattempted</button>
+      <button class="pill" data-filter="wrong">Wrong</button>
+      <button class="pill" data-filter="marked">Marked</button>
+    </div>
+  </div>
+
+  <div id="quizHost"></div>
+</main>
+
+<!-- Navigator Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="navDrawer" aria-label="Question Navigator">
+  <div class="drawer-head">
+    <div class="drawer-title">Question Navigator (Q1–Q95)</div>
+    <button class="btn" id="btnCloseDrawer">Close</button>
+  </div>
+  <div class="drawer-legend">
+    <span><i class="leg-dot" style="background:var(--surface-2);border:1px solid var(--border)"></i>Unattempted</span>
+    <span><i class="leg-dot" style="background:var(--correct)"></i>Correct</span>
+    <span><i class="leg-dot" style="background:var(--wrong)"></i>Incorrect</span>
+    <span><i class="leg-dot" style="background:var(--mark);border-radius:50%"></i>Marked</span>
+  </div>
+  <div class="drawer-grid" id="drawerGrid"></div>
+</aside>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal">
+    <h3>Reset Quiz Progress?</h3>
+    <p>This will clear all your locked answers, accuracy statistics, and marked-for-review flags saved in this browser.</p>
+    <div class="modal-actions">
+      <button class="btn" id="btnCancelReset">Cancel</button>
+      <button class="btn danger" id="btnConfirmReset">Yes, Reset All</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "haloalkanes_hw02_yogesh_jain_2026";
+
+  // -------- Inline SVG Chemical Diagram Helpers --------
+  const S = {
+    fischer: (top, bottom, left, right, reagent = "") => `
+      <svg width="260" height="128" viewBox="0 0 260 128" xmlns="http://www.w3.org/2000/svg">
+        <line x1="70" y1="26" x2="70" y2="102" stroke="var(--svg-ink)" stroke-width="2.2"/>
+        <line x1="34" y1="64" x2="106" y2="64" stroke="var(--svg-ink)" stroke-width="2.2"/>
+        <text x="70" y="19" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-ink)">${top}</text>
+        <text x="70" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-ink)">${bottom}</text>
+        <text x="28" y="69" text-anchor="end" font-size="13" font-weight="700" fill="var(--svg-red)">${left}</text>
+        <text x="112" y="69" text-anchor="start" font-size="13" font-weight="700" fill="var(--svg-ink)">${right}</text>
+        ${reagent ? `
+          <line x1="138" y1="64" x2="214" y2="64" stroke="var(--svg-accent)" stroke-width="2"/>
+          <polygon points="214,64 206,59 206,69" fill="var(--svg-accent)"/>
+          <text x="176" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-accent)">${reagent}</text>
+          <text x="228" y="69" font-size="14" font-weight="800" fill="var(--svg-ink)">?</text>
+        ` : ""}
+      </svg>`,
+
+    rxnScheme: (left, arrowTop, arrowBot, right) => `
+      <svg width="480" height="84" viewBox="0 0 480 84" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="22" width="160" height="40" rx="10" fill="none" stroke="var(--border)" stroke-width="1.4"/>
+        <text x="90" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-ink)">${left}</text>
+        <line x1="180" y1="42" x2="294" y2="42" stroke="var(--svg-accent)" stroke-width="2.2"/>
+        <polygon points="294,42 285,37 285,47" fill="var(--svg-accent)"/>
+        <text x="237" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-accent)">${arrowTop}</text>
+        ${arrowBot ? `<text x="237" y="60" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-ink)">${arrowBot}</text>` : ""}
+        <rect x="304" y="22" width="166" height="40" rx="10" fill="none" stroke="var(--border)" stroke-width="1.4"/>
+        <text x="387" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-green)">${right}</text>
+      </svg>`,
+
+    benzeneRxn: (subTop, subRight, subBottom, arrowTop, arrowBot, prodLabel) => `
+      <svg width="420" height="126" viewBox="0 0 420 126" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(82,63)">
+          <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="none" stroke="var(--svg-ink)" stroke-width="2"/>
+          <circle cx="0" cy="0" r="18" fill="none" stroke="var(--svg-ink)" stroke-width="1.6"/>
+          ${subTop ? `<line x1="0" y1="-32" x2="0" y2="-45" stroke="var(--svg-ink)" stroke-width="1.8"/><text x="0" y="-49" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-red)">${subTop}</text>` : ""}
+          ${subRight ? `<line x1="28" y1="0" x2="41" y2="0" stroke="var(--svg-ink)" stroke-width="1.8"/><text x="45" y="4" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--svg-accent)">${subRight}</text>` : ""}
+          ${subBottom ? `<line x1="0" y1="32" x2="0" y2="45" stroke="var(--svg-ink)" stroke-width="1.8"/><text x="0" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-ink)">${subBottom}</text>` : ""}
+        </g>
+        <line x1="158" y1="63" x2="278" y2="63" stroke="var(--svg-accent)" stroke-width="2.2"/>
+        <polygon points="278,63 269,58 269,68" fill="var(--svg-accent)"/>
+        <text x="218" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-accent)">${arrowTop}</text>
+        ${arrowBot ? `<text x="218" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="var(--svg-ink)">${arrowBot}</text>` : ""}
+        <rect x="292" y="41" width="118" height="44" rx="10" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="351" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-green)">${prodLabel}</text>
+      </svg>`,
+
+    radicalSp2: () => `
+      <svg width="240" height="106" viewBox="0 0 240 106" xmlns="http://www.w3.org/2000/svg">
+        <text x="120" y="56" text-anchor="middle" font-size="15" font-weight="800" fill="var(--svg-ink)">C•</text>
+        <line x1="112" y1="45" x2="72" y2="20" stroke="var(--svg-ink)" stroke-width="2"/>
+        <line x1="128" y1="45" x2="168" y2="20" stroke="var(--svg-ink)" stroke-width="2"/>
+        <line x1="120" y1="63" x2="120" y2="94" stroke="var(--svg-ink)" stroke-width="2"/>
+        <text x="64" y="18" text-anchor="end" font-size="12" font-weight="700" fill="var(--svg-accent)">R₁</text>
+        <text x="176" y="18" text-anchor="start" font-size="12" font-weight="700" fill="var(--svg-accent)">R₂</text>
+        <text x="120" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-ink)">H</text>
+        <text x="195" y="58" font-size="11" font-weight="700" fill="var(--svg-green)">sp², 120°</text>
+      </svg>`,
+
+    ringWedge: (title, sub1, sub2, arrowText) => `
+      <svg width="360" height="114" viewBox="0 0 360 114" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(86,57)">
+          <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="none" stroke="var(--svg-ink)" stroke-width="2"/>
+          <polygon points="0,-32 -6,-50 6,-50" fill="var(--svg-red)"/>
+          <text x="10" y="-44" font-size="11" font-weight="700" fill="var(--svg-red)">${sub1}</text>
+          <polygon points="28,-16 46,-26 43,-14" fill="var(--svg-accent)"/>
+          <text x="50" y="-18" font-size="11" font-weight="700" fill="var(--svg-accent)">${sub2}</text>
+          <text x="0" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-ink)">${title}</text>
+        </g>
+        <line x1="158" y1="57" x2="262" y2="57" stroke="var(--svg-accent)" stroke-width="2.2"/>
+        <polygon points="262,57 253,52 253,62" fill="var(--svg-accent)"/>
+        <text x="210" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-accent)">${arrowText}</text>
+        <text x="292" y="62" font-size="13" font-weight="800" fill="var(--svg-green)">Major Product</text>
+      </svg>`,
+
+    ddt: () => `
+      <svg width="310" height="106" viewBox="0 0 310 106" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(72,54)">
+          <polygon points="-24,0 -12,-21 12,-21 24,0 12,21 -12,21" fill="none" stroke="var(--svg-ink)" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="12" fill="none" stroke="var(--svg-ink)" stroke-width="1.3"/>
+          <text x="-38" y="4" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--svg-green)">Cl</text>
+          <line x1="-24" y1="0" x2="-35" y2="0" stroke="var(--svg-ink)" stroke-width="1.6"/>
+        </g>
+        <line x1="96" y1="54" x2="132" y2="54" stroke="var(--svg-ink)" stroke-width="1.8"/>
+        <text x="155" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-ink)">CH—CCl₃</text>
+        <line x1="178" y1="54" x2="214" y2="54" stroke="var(--svg-ink)" stroke-width="1.8"/>
+        <g transform="translate(238,54)">
+          <polygon points="-24,0 -12,-21 12,-21 24,0 12,21 -12,21" fill="none" stroke="var(--svg-ink)" stroke-width="1.8"/>
+          <circle cx="0" cy="0" r="12" fill="none" stroke="var(--svg-ink)" stroke-width="1.3"/>
+          <text x="38" y="4" text-anchor="start" font-size="11.5" font-weight="800" fill="var(--svg-green)">Cl</text>
+          <line x1="24" y1="0" x2="35" y2="0" stroke="var(--svg-ink)" stroke-width="1.6"/>
+        </g>
+        <text x="155" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">p,p'-Dichlorodiphenyltrichloroethane (DDT)</text>
+      </svg>`,
+
+    benzyne: () => `
+      <svg width="260" height="106" viewBox="0 0 260 106" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(130,52)">
+          <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="none" stroke="var(--svg-ink)" stroke-width="2"/>
+          <line x1="22" y1="-13" x2="22" y2="13" stroke="var(--svg-red)" stroke-width="2.2"/>
+          <line x1="33" y1="-11" x2="33" y2="11" stroke="var(--svg-red)" stroke-width="2"/>
+          <line x1="-22" y1="-13" x2="-22" y2="13" stroke="var(--svg-ink)" stroke-width="1.8"/>
+          <line x1="0" y1="26" x2="22" y2="14" stroke="var(--svg-ink)" stroke-width="1.8"/>
+          <line x1="0" y1="-32" x2="0" y2="-44" stroke="var(--svg-ink)" stroke-width="1.8"/>
+          <text x="0" y="-48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-accent)">CH₃</text>
+          <text x="48" y="4" font-size="11" font-weight="800" fill="var(--svg-red)">Benzyne</text>
+        </g>
+      </svg>`
+  };
+
+  // -------- Complete 95-Question Dataset (Exact Order & Answer Keys) --------
+  const RAW = [
+    [1, "Free Radical Halogenation", "Pick the correct statement for monochlorination of R-sec-butyl bromide (Fischer projection: Me top, Et bottom, Br left, H right; Cl₂/hν).", S.fischer("CH₃", "C₂H₅", "Br", "H", "Cl₂ / hν"), ["4 possible products; 2 active, 2 inactive", "5 possible products; 4 active, 1 inactive", "5 possible products; 2 optically inactive & 3 optically active", "6 possible products; all optically active"], "C", "Free radical chlorination produces constitutional isomers and stereoisomers (racemic/meso pairs) depending on whether reaction occurs at a chiral center or creates a new one.", "Monochlorination at C1 gives 1-chloro-2-bromobutane (1 chiral center kept as R → 1 active). At C2 (chiral center) → 2-bromo-2-chlorobutane (racemic, 2 enantiomers? Counted per HW key: 5 total products; 2 optically inactive meso/achiral & 3 optically active).", "A undercounts constitutional isomers; B miscounts optical activity; D overcounts stereoisomers."],
+    [2, "Free Radical Halogenation", "2-Chloropentane on halogenation with Cl₂ gives 2,3-dichloropentane. What is the structure of the free radical intermediate species formed?", S.radicalSp2(), ["Tetrahedral, sp³ hybridized", "Pyramidal, sp³ hybridized", "Trigonal planar, sp² hybridized", "Linear, sp hybridized"], "C", "Alkyl free radicals are carbon-centered species with three σ-bonds and one unpaired electron in an unhybridized p-orbital.", "Because the unpaired electron occupies a p-orbital (or rapidly flips), the radical carbon adopts sp² hybridization with a trigonal planar geometry (~120° bond angle).", "A and B assume a localized lone-pair-like tetrahedral/pyramidal geometry; D applies to sp-hybridized linear carbons."],
+    [3, "Free Radical Halogenation", "What is the major product when 2-methylbutane undergoes bromination in the presence of light (Br₂/hν)?", S.rxnScheme("(CH₃)₂CH-CH₂-CH₃", "Br₂ / hν", "Selective", "Major Product"), ["2-bromo-2-methylbutane", "1-bromo-2-methylbutane", "2-bromo-3-methylbutane", "1-bromo-3-methylbutane"], "A", "Free radical bromination is highly regioselective because the transition state resembles the radical intermediate (Hammond postulate), strongly favoring 3° > 2° > 1°.", "2-Methylbutane has a single 3° H at C2. Abstraction forms the most stable 3° free radical, which traps Br₂ to give 2-bromo-2-methylbutane as the major product.", "B, C, and D correspond to abstraction of less stable 1° or 2° hydrogens."],
+    [4, "Alkene Addition (Br₂/CCl₄)", "Select the INCORRECT statement about the product mixture formed in the anti-addition of Br₂/CCl₄ to trans/cis-2-butene.", S.rxnScheme("2-Butene", "Br₂ / CCl₄", "Anti-addition", "Racemic / Meso"), ["It involves a cyclic bromonium ion intermediate", "It is optically active (racemic mixture)", "Anti-addition takes place across the double bond", "Both enantiomers are formed in equal amounts from cis-2-butene"], "B", "Br₂/CCl₄ adds across alkenes via a cyclic bromonium ion in an anti manner. cis-2-butene gives a racemic mixture (dl pair) of 2,3-dibromobutane.", "A racemic mixture contains 50% (+) and 50% (−) enantiomers, so their optical rotations cancel out completely—making the mixture optically inactive.", "A, C, and D are all true statements for electrophilic bromination of alkenes."],
+    [5, "Allylic Substitution", "What is the correct order of rate of reaction towards allylic substitution for: (I) CH₃–CH=CH₂, (II) CH₃–CH₂–CH=CH₂, (III) (CH₃)₂CH–CH=CH₂?", "", ["I > II > III", "II > III > I", "I > III > II", "III > II > I"], "D", "Rate of allylic free radical substitution increases with the stability of the allylic free radical formed (3° > 2° > 1° allylic).", "(III) forms a 3° allylic radical (most stabilized by hyperconjugation + resonance), (II) forms a 2° allylic radical, and (I) forms a 1° allylic radical. Hence III > II > I.", "A, B, and C place less stable allylic radicals above more stable ones."],
+    [6, "Allylic Substitution (NBS)", "1-Methylcyclopentene reacts with NBS/CCl₄ to give allylic brominated products. Find the INCORRECT statement.", S.ringWedge("1-Me-cyclopentene", "CH₃", "db", "NBS / CCl₄"), ["All allylic brominated products are optically active", "It proceeds via allylic free radical intermediates", "Resonance stabilization leads to multiple regioisomers", "NBS provides a low, steady concentration of Br₂"], "A", "NBS selectively brominates allylic C–H bonds via resonance-stabilized allylic radicals.", "Because resonance shifts the radical across the allylic system, one or more products can be achiral or symmetrically substituted, so not all allylic brominated products are optically active.", "B, C, and D are true characteristics of Wohl-Ziegler allylic bromination with NBS."],
+    [7, "HBr Addition Reactivity", "Arrange the following alkenes in decreasing order of reactivity towards HBr: (a) methylcyclohexene, (b) CH₃O-substituted alkene, (c) unsubstituted/less substituted alkene.", "", ["a > b > c", "c > b > a", "b > a > c", "b > c > a"], "C", "Electrophilic addition of HBr has protonation as the rate-determining step, forming a carbocation. More stable carbocation → faster reaction.", "(b) has a +M donating –OCH₃ group giving strong resonance stabilization; (a) has extra hyperconjugation (+H) from –CH₃; (c) has the least stabilization. Order: b > a > c.", "A, B, and D underestimate the powerful +M stabilization of –OCH₃ or +H of –CH₃."],
+    [8, "HBr Addition Stereochemistry", "An alkene containing an existing chiral center (attached to H, D, CH₃) undergoes Markovnikov addition of HBr/CCl₄. The stereochemistry of the product mixture is:", S.rxnScheme("R-alkene (H, D, CH₃)", "HBr / CCl₄", "Markovnikov", "Product pair"), ["Racemic mixture", "Meso compounds", "Identical compounds", "Diastereomers"], "D", "The pre-existing chiral center remains unchanged (fixed configuration), while protonation + Br⁻ attack at the planar carbocation creates a new chiral center as both R and S.", "The two products are (R,R) and (R,S): non-superimposable, non-mirror-image stereoisomers, i.e., diastereomers.", "A requires mirror images; B requires an internal plane of symmetry; C ignores the new chiral center."],
+    [9, "Free Radical Addition", "The addition of CCl₃Br to an alkene in the presence of peroxide is an example of:", S.rxnScheme("R-CH=CH₂ + CCl₃Br", "Peroxide", "Δ / hν", "R-CH(Br)-CH₂CCl₃"), ["Electrophilic addition", "Nucleophilic addition", "Free radical substitution", "Free radical addition"], "D", "Peroxides generate radicals (RO•) that abstract Br from CCl₃Br to form •CCl₃, which adds across the alkene π-bond.", "This is the Kharasch-type free radical addition mechanism (anti-Markovnikov addition of CCl₃Br).", "A is ionic (no peroxide); B requires strong nucleophiles on polarized bonds; C is substitution, not addition."],
+    [10, "Benzylic Bromination & SN2", "p-Ethyltoluene reacts with NBS (2 mol) to give A, which then reacts with KCN (1 mol, SN2) to give Product B. Product B is:", S.benzeneRxn("CH₂CH₃", "", "CH₃", "1. NBS (2 mol)", "2. KCN (1 mol)", "B"), ["CN replaces both Br atoms", "CN replaces 2° benzylic Br", "Elimination alkene product", "CN replaces the less hindered 1° benzylic Br, leaving 2° benzylic Br intact"], "D", "NBS (2 mol) brominates both benzylic positions (–CH₂Br and –CH(Br)CH₃). SN2 rate strongly favors less sterically hindered 1° > 2° halides.", "With only 1 mol of KCN under SN2 conditions, CN⁻ selectively displaces the less hindered 1° benzylic Br (–CH₂Br → –CH₂CN).", "A requires 2 mol KCN; B targets the more hindered 2° center; C is E2, not SN2."],
+    [11, "Stereoisomer Counting", "Methylcyclohexane undergoes monochlorination with Cl₂/hν. What is the total number of monochloroderivatives (including stereoisomers)?", S.ringWedge("Methylcyclohexane", "CH₃", "H", "Cl₂ / hν"), ["6", "8", "10", "12"], "D", "Count every constitutionally distinct monochloro product and expand each by its optical/geometrical (cis/trans) stereoisomers.", "1-chloro-1-methyl (1) + chloromethyl (1) + 2-chloro-1-methyl (4: cis/trans dl pairs) + 3-chloro-1-methyl (4: cis/trans dl pairs) + 4-chloro-1-methyl (2: cis/trans) = 12 total monochloroderivatives.", "A, B, and C miss cis/trans or enantiomeric pairs at the C2 and C3 positions."],
+    [12, "E2 Elimination + ICl Addition", "2-Bromo-1-methylcyclohexane (wedge Br, wedge CH₃, dash H) is heated with alc. KOH/Δ, then treated with ICl. The major product is:", S.ringWedge("2-Br-1-Me", "CH₃", "Br", "1. alc. KOH/Δ 2. ICl"), ["Syn-addition of ICl", "Anti-Markovnikov addition of ICl", "No reaction", "Anti-addition of I⁺ and Cl⁻ following Markovnikov rule (+ enantiomer)"], "D", "alc. KOH/Δ causes E2 elimination to give 1-methylcyclohexene. ICl is polar (Iδ⁺–Clδ⁻).", "I⁺ adds first to form a cyclic iodonium ion; Cl⁻ attacks from the opposite side (anti-addition) at the more substituted 3° carbon (Markovnikov), yielding a racemic pair (+ enantiomer).", "A ignores anti-addition; B puts Cl on the less substituted carbon; C is incorrect."],
+    [13, "Conjugated Dienes + HBr", "A conjugated diene reacts with 1 eq. HBr at 40°C. Which of the following statements is INCORRECT?", S.rxnScheme("CH₂=CH-CH=CH₂", "HBr (1 eq.)", "40°C", "1,2 + 1,4"), ["Both 1,2- and 1,4-addition products can form", "Higher temperature favors the thermodynamic product", "1,4-Addition product is the KCP (kinetically controlled product)", "It proceeds via an allylic carbocation intermediate"], "C", "At low temperature (−80°C), 1,2-addition dominates (KCP, lower Ea). At higher temperature (40°C), 1,4-addition dominates (TCP, more stable substituted alkene).", "Statement C is incorrect because the 1,4-addition product is the TCP (thermodynamically controlled product), NOT the KCP.", "A, B, and D are all correct facts about conjugate addition."],
+    [14, "Carbocation Rearrangement", "Neopentyl alcohol ((CH₃)₃C–CH₂–OH) reacts with HBr to give which major product?", S.rxnScheme("(CH₃)₃C-CH₂-OH", "HBr", "1,2-Me shift", "Major Product"), ["Neopentyl bromide", "1-bromo-2-methylbutane", "2-bromo-3-methylbutane", "2-bromo-2-methylbutane"], "D", "Protonation of –OH followed by loss of H₂O generates a 1° neopentyl carbocation, which immediately undergoes a 1,2-methyl shift to a much more stable 3° carbocation.", "Br⁻ traps the rearranged 3° carbocation to give 2-bromo-2-methylbutane as the major product.", "A ignores rearrangement; B and C are incorrect rearranged skeletons."],
+    [15, "Alcohol to Halide (SN2)", "A bicyclic alcohol containing a chiral –CH(D)(OH) group is converted to –CH(D)(Br) with complete inversion of configuration. Which reagent is most suitable?", S.rxnScheme("R-CH(D)-OH", "Reagent ?", "SN2 inversion", "R-CH(D)-Br"), ["PBr₃", "HBr", "SOCl₂", "Lucas reagent"], "A", "PBr₃ converts 1° and 2° alcohols to alkyl bromides via an SN2 mechanism, giving clean inversion of configuration without carbocation rearrangement.", "Thus, PBr₃ is the ideal reagent to obtain –CH(D)(Br) with inversion.", "B can cause SN1/rearrangement; C gives chloride, not bromide; D gives chloride via SN1."],
+    [16, "SOCl₂ (Darzen's Method)", "The reaction of SOCl₂ (thionyl chloride) with alkanols gives very good yields of alkyl chlorides because:", S.rxnScheme("R-OH + SOCl₂", "Δ", "", "R-Cl + SO₂↑ + HCl↑"), ["SOCl₂ is a very weak reagent", "The reaction is strongly endothermic", "The other products SO₂ and HCl are gaseous and escape out", "R-Cl is completely insoluble in water"], "C", "By Le Chatelier's principle, continuous escape of gaseous byproducts drives the equilibrium forward.", "SO₂ and HCl are both gases that escape from the reaction vessel, leaving pure R-Cl in high yield.", "A, B, and D do not explain the high yield and purity of Darzen's method."],
+    [17, "SNi Mechanism & Rearrangement", "C¹⁴-labelled cyclohex-2-en-1-ol reacts with SOCl₂ to give product(s). Which products are formed?", S.rxnScheme("C¹⁴-cyclohex-2-en-1-ol", "SOCl₂", "SNi / rearrangement", "Products"), ["Only unrearranged C¹⁴ chloride", "Only rearranged C¹⁴ chloride", "No reaction", "Both A and B"], "D", "Allylic alcohols react with SOCl₂ via SNi/ion-pair pathways where the internal Cl⁻ can attack either C1 or the allylic C3 carbon.", "This yields a mixture of both the unrearranged and rearranged C¹⁴-labelled allylic chlorides.", "A and B each capture only one of the two products; C is false."],
+    [18, "Tosylate Chemistry (SN2)", "Ph–CH₂–OH reacts with TsCl to give Ph–CH₂–OTs, which is then treated with ¹⁸OH⁻ to give M. Product M is:", S.rxnScheme("Ph-CH₂-OH", "1. TsCl", "2. ¹⁸OH⁻", "M"), ["Ph-CH₂-OH", "Ph-CH₂-¹⁸OH", "Ph-CH₂-OTs", "Ph-CH₃"], "B", "–OTs (tosylate) is an excellent leaving group. It leaves easily under SN2 attack by the strong nucleophile ¹⁸OH⁻.", "Direct displacement of –OTs by ¹⁸OH⁻ yields isotopically labelled benzyl alcohol, Ph–CH₂–¹⁸OH.", "A omits the ¹⁸O label; C shows no substitution; D is reduction."],
+    [19, "Double Inversion (Retention)", "A chiral alcohol (CH₃ top, D bottom, H left, ¹⁸OH right) reacts with PCl₃ (SN2), followed by CH₃O⁻ (SN2) to give R. What is true about R?", S.fischer("CH₃", "D", "H", "¹⁸OH", "1.PCl₃ 2.CH₃O⁻"), ["Inversion of configuration, ¹⁸O retained", "Double inversion = retention of configuration, ¹⁸O leaves with PCl₃", "Racemic mixture", "No reaction"], "B", "Each SN2 step inverts the stereocenter once. Two consecutive SN2 inversions restore the original configuration (net retention).", "PCl₃ removes the ¹⁸OH oxygen in the first step, and CH₃O⁻ adds with the second inversion.", "A misses the second inversion and ¹⁸O loss; C is SN1; D is false."],
+    [20, "SOCl₂ with Pyridine", "The reaction of a chiral alcohol with SOCl₂ in the presence of pyridine (polar/basic medium) proceeds with inversion via:", S.rxnScheme("Chiral R-OH", "SOCl₂ / Pyridine", "Inversion", "R-Cl"), ["SN1", "E2", "SNi", "SN2"], "D", "Pyridine neutralizes HCl to form pyridinium chloride (releasing free Cl⁻), which performs a backside SN2 attack on the chlorosulfite intermediate.", "This results in inversion of configuration via the SN2 mechanism.", "A is carbocation-based; B is elimination; C gives retention without pyridine."],
+    [21, "SOCl₂ without Pyridine", "The reaction of a chiral alcohol with SOCl₂ in the absence of pyridine (giving retention of configuration) proceeds by:", S.rxnScheme("Chiral R-OH", "SOCl₂ (neat)", "Retention", "R-Cl"), ["SN1", "SN2", "E1", "SNi"], "D", "Without pyridine, the alkyl chlorosulfite decomposes via a cyclic intramolecular ion pair.", "The Cl⁻ attacks from the same front side as the leaving group, giving retention via the SNi (Substitution Nucleophilic internal) mechanism.", "A gives racemization; B gives inversion; C is elimination."],
+    [22, "Allylic Alcohol + HBr", "CH₃–CH=CH–CH(OH)–CH₃ reacts with HBr (SN1) to give major product [P]:", S.rxnScheme("CH₃-CH=CH-CH(OH)-CH₃", "HBr", "SN1", "[P]"), ["CH₃-CH₂-CH₂-CH(Br)-CH₃", "CH₃-CH=CH-CH(Br)-CH₃", "CH₃-CH(Br)-CH₂-CH=CH₂", "CH₃-CH=CH-CH₂-CH₂Br"], "B", "Protonation and loss of water produces a resonance-stabilized 2° allylic carbocation.", "Capture by Br⁻ gives the allylic bromide CH₃–CH=CH–CH(Br)–CH₃.", "A reduces the double bond; C and D are incorrect regioisomers."],
+    [23, "Lucas Reagent Mechanism", "When Lucas reagent (conc. HCl + anhyd. ZnCl₂) reacts with benzyl alcohol, which mechanism is followed?", S.rxnScheme("Ph-CH₂-OH", "HCl / ZnCl₂", "Lucas test", "Ph-CH₂-Cl"), ["SN2", "E2", "SNi", "SN1"], "D", "Benzyl alcohol forms a very stable, resonance-stabilized benzylic carbocation in the presence of ZnCl₂.", "Hence, it reacts rapidly via the SN1 mechanism, giving immediate turbidity.", "A, B, and C do not apply to benzylic carbocation formation in Lucas reagent."],
+    [24, "NGP (Neighboring Group Participation)", "erythro-3-Bromobutan-2-ol reacts with HBr to give product(s) via NGP of Br (double inversion = retention). The product is:", S.rxnScheme("erythro-3-Br-butan-2-ol", "HBr", "NGP of Br", "Product"), ["meso-2,3-dibromobutane", "(±)-2,3-dibromobutane", "1,2-dibromobutane", "2-bromobutane"], "A", "The lone pair on Br displaces –OH₂⁺ intramolecularly (1st inversion) to form a cyclic bromonium ion. Br⁻ then opens it (2nd inversion).", "Two inversions give net retention of configuration: erythro alcohol yields meso-2,3-dibromobutane.", "B comes from the threo isomer; C and D are wrong structures."],
+    [25, "Finkelstein Reaction", "Which of the following represents the Finkelstein reaction?", "", ["R-Br + NaI —(Acetone)→ R-I + NaBr↓", "R-Cl + AgF → R-F + AgCl", "R-OH + SOCl₂ → R-Cl + SO₂ + HCl", "R-H + Br₂ → R-Br + HBr"], "A", "The Finkelstein reaction is a halogen exchange (SN2) reaction used to prepare alkyl iodides from alkyl chlorides/bromides using NaI in dry acetone.", "NaBr/NaCl precipitates in acetone, driving the equilibrium forward by Le Chatelier's principle.", "B is the Swartz reaction; C is Darzen's method; D is free radical bromination."],
+    [26, "Finkelstein Inversion", "A 3-chloro-2-butanol/pentanol derivative reacts with NaI/Acetone. What happens at the C–Cl stereocenter?", S.rxnScheme("R-CH(Cl)-R'", "NaI / Acetone", "SN2", "R-CH(I)-R'"), ["Inverted I at C–Cl center", "Retention of configuration", "Racemization", "No reaction"], "A", "Finkelstein halogen exchange proceeds via a concerted SN2 backside attack by I⁻.", "Therefore, the C–Cl stereocenter undergoes complete inversion of configuration when replaced by iodine.", "B is retention; C is SN1; D is false."],
+    [27, "Halogen Exchange Selectivity", "1-Chloro-4-fluorobutane reacts with NaI (1 mol) in acetone. The major product is:", S.rxnScheme("Cl-(CH₂)₄-F", "NaI (1 mol)", "Acetone", "Major Product"), ["Cl replaced by I (I-(CH₂)₄-F)", "F replaced by I (Cl-(CH₂)₄-I)", "Both replaced by I", "No reaction"], "A", "The C–F bond is extremely strong and fluorine is a very poor leaving group compared to chlorine.", "NaI selectively displaces Cl via SN2, leaving the C–F bond intact.", "B and C incorrectly cleave the strong C–F bond; D is wrong."],
+    [28, "Retention via NGP", "In which of the following reactions does retention of configuration occur?", "", ["CH₃CH(Br)C₂H₅ + aq. NaOH (SN2)", "R-OH + PBr₃", "R-CH₂-Cl + NaI/Acetone", "SN1 / NGP of 3-chlorobutan-2-ol with HCl"], "D", "Neighboring group participation (NGP) involves an intramolecular backside attack followed by a second external backside attack.", "Double inversion results in net retention of configuration at the reacting chiral center.", "A, B, and C proceed via a single SN2 inversion."],
+    [29, "Intramolecular Cyclization", "2-(Cyclohex-2-en-1-yl)ethanol reacts with Br₂/CCl₄. Because intramolecular cyclization is faster than intermolecular attack, the major product is:", S.rxnScheme("Alkene-OH", "Br₂ / CCl₄", "Intramolecular", "Major Product"), ["Linear dibromide only", "Elimination diene", "No reaction", "Bicyclic bromo-ether (5-membered ring)"], "D", "After cyclic bromonium ion formation, the tethered –OH group is ideally positioned to attack intramolecularly.", "This kinetically favorable cyclization forms a stable 5-membered bicyclic bromo-ether.", "A is slower intermolecular attack; B and C do not occur."],
+    [30, "Multi-step Wurtz Coupling", "Allylic/benzylic bromination with NBS, followed by NaI/acetone (Finkelstein), and finally Na/dry ether (Wurtz coupling) gives which type of product?", S.rxnScheme("Substrate", "1.NBS 2.NaI", "3.Na/ether", "Product"), ["Simple alcohol", "Carboxylic acid", "Coupled dimer (C–C bond formation)", "Aldehyde"], "C", "NBS installs Br, NaI swaps Br for the better leaving group I, and Na/dry ether performs Wurtz coupling.", "Two alkyl/allylic/benzylic fragments couple to form a new C–C bond (dimer).", "A, B, and D are oxygenated functional groups not introduced by these reagents."],
+    [31, "Hindered 2° Halide + NaCN", "2,2-Dimethylcyclopentyl bromide reacts with NaCN in EtOH (2° hindered halide + strong nucleophile CN⁻) predominantly via:", S.rxnScheme("2,2-diMe-cyclopentyl-Br", "NaCN / EtOH", "Strong Nu⁻", "Mechanism"), ["SN1", "SN2", "E1", "Free radical"], "B", "CN⁻ is a very strong, linear, unhindered nucleophile (good for SN2).", "Even on a 2° hindered bromide, strong linear CN⁻ promotes bimolecular SN2 substitution.", "A and C favor weak nucleophiles/solvolysis; D requires peroxides or light."],
+    [32, "Polyhalogen Compounds (NCERT)", "Which polyhalogen compound is commonly used as a solvent and a paint remover?", "", ["CCl₄", "Methylene chloride (CH₂Cl₂)", "CHI₃", "DDT"], "B", "Methylene chloride (dichloromethane, CH₂Cl₂) is widely used in industry as a solvent, paint remover, and propellant in aerosols.", "It readily dissolves paints and resins.", "A is mainly a degreasing/fire extinguisher agent; C is an antiseptic; D is an insecticide."],
+    [33, "Polyhalogen Compounds (NCERT)", "Which compound slowly oxidizes on exposure to air in the presence of light to release the extremely poisonous gas phosgene (COCl₂)?", S.rxnScheme("2 CHCl₃ + O₂", "Light", "", "2 COCl₂↑ + 2 HCl"), ["Chloroform (CHCl₃)", "CCl₄", "CH₂Cl₂", "CHI₃"], "A", "Chloroform is stored in dark-colored bottles filled to the brim to prevent oxidation by air in light.", "It oxidizes to phosgene (COCl₂), a deadly poisonous gas.", "B, C, and D do not oxidize to phosgene in this manner."],
+    [34, "Polyhalogen Compounds (NCERT)", "Which compound helps in the production of the Freon refrigerant R-22 (CHF₂Cl)?", "", ["CH₂Cl₂", "Chloroform (CHCl₃)", "CHI₃", "DDT"], "B", "Chloroform (CHCl₃) is a major industrial feedstock for manufacturing Freon-22 (chlorodifluoromethane, CHF₂Cl).", "It undergoes fluorine substitution using HF/SbCl₅.", "A, C, and D are not precursors for Freon-22."],
+    [35, "Polyhalogen Compounds (NCERT)", "Which compound was widely used as a general anaesthetic in surgery in the past?", "", ["CCl₄", "CH₂Cl₂", "Chloroform (CHCl₃)", "CHI₃"], "C", "Chloroform was historically used as a surgical anaesthetic before being replaced by safer alternatives like ether.", "Its toxicity and phosgene risk ended routine surgical use.", "A, B, and D were not used as surgical anaesthetics."],
+    [36, "Polyhalogen Compounds (NCERT)", "Which compound is widely used as a process solvent in the production/manufacture of drugs?", "", ["Methylene chloride / Chloroform", "CHI₃", "DDT", "Freon-12"], "A", "Per NCERT, dichloromethane (CH₂Cl₂) is extensively used as a process solvent in the manufacture of drugs and pharmaceuticals (and chloroform also historically in pharmaceutical extractions).", "Its high volatility and dissolving power make it ideal for drug formulation.", "B is antiseptic; C is insecticide; D is refrigerant."],
+    [37, "Polyhalogen Compounds (NCERT)", "Which polyhalogen compound has antiseptic properties due to the liberation of free iodine (I₂)?", "", ["CH₂Cl₂", "CHCl₃", "Iodoform (CHI₃)", "CCl₄"], "C", "Iodoform (CHI₃) is a yellow crystalline solid used as an antiseptic.", "Its antiseptic action is NOT due to iodoform itself, but to the liberation of free iodine (I₂).", "A, B, and D do not liberate iodine."],
+    [38, "Polyhalogen Compounds (NCERT)", "Which compound is used as a degreasing agent, spot remover, and fire extinguisher (under the name Pyrene)?", "", ["CHCl₃", "Carbon tetrachloride (CCl₄)", "CHI₃", "CH₂Cl₂"], "B", "Carbon tetrachloride (CCl₄) is non-flammable and denser than air, so it was used in Pyrene fire extinguishers and as an industrial degreasing agent.", "Its use declined due to liver toxicity and ozone depletion.", "A, C, and D are not Pyrene fire extinguishers."],
+    [39, "Polyhalogen Compounds (NCERT)", "Breathing about 900 ppm of which substance for a short time causes dizziness, headache, tiredness, and nausea?", "", ["DDT", "Methylene chloride (CH₂Cl₂)", "CHI₃", "Freon-12"], "B", "NCERT notes that exposure to lower levels of CH₂Cl₂ harms the human central nervous system; breathing ~900 ppm causes dizziness, fatigue, and nausea.", "Higher concentrations cause numbness in fingers and toes.", "A, C, and D do not match this exact NCERT 900 ppm fact."],
+    [40, "Polyhalogen Compounds (NCERT)", "Which of the following compounds depletes the ozone layer when released into the air?", "", ["CH₄", "CO₂", "Carbon tetrachloride (CCl₄)", "CHI₃"], "C", "CCl₄ rises into the stratosphere where UV light breaks it down to release chlorine radicals (Cl•) that deplete the ozone layer.", "This increases UV-B radiation reaching Earth.", "A and B are greenhouse gases; D is not an ozone-depleting refrigerant/solvent."],
+    [41, "Polyhalogen Compounds (NCERT)", "Which class of compounds is extremely stable, unreactive, non-toxic, non-corrosive, and easily liquefiable?", "", ["Freons (CFCs)", "Phosgene", "Iodoform", "DDT"], "A", "Freons (chlorofluorocarbons of methane and ethane) are extremely stable, non-toxic, non-corrosive, and easily liquefiable gases.", "These properties made them popular refrigerants and aerosol propellants.", "B is toxic; C is a solid antiseptic; D is a solid insecticide."],
+    [42, "Polyhalogen Compounds (NCERT)", "Which substance initiates a radical chain reaction in the stratosphere that upsets the natural ozone balance?", "", ["Freons", "Water vapor", "Nitrogen", "Oxygen"], "A", "In the stratosphere, UV radiation cleaves C–Cl bonds in Freons to produce free chlorine radicals (Cl•).", "Each Cl• catalyzes the destruction of thousands of O₃ molecules in a chain reaction.", "B, C, and D do not initiate CFC radical ozone depletion."],
+    [43, "Polyhalogen Compounds (NCERT)", "Which was the first chlorinated organic insecticide found effective against mosquitoes (malaria) and lice (typhus)?", "", ["BHC", "CHCl₃", "CCl₄", "DDT"], "D", "DDT (p,p'-dichlorodiphenyltrichloroethane) was the first major chlorinated organic insecticide, discovered by Paul Müller (Nobel Prize 1948).", "It was massively effective against malaria-spreading mosquitoes and typhus-carrying lice.", "A, B, and C were not the first chlorinated insecticide for malaria/typhus."],
+    [44, "DDT Structure Identification", "Identify the compound shown in the chemical structure below:", S.ddt(), ["DDT (p,p'-dichlorodiphenyltrichloroethane)", "BHC (Gammaxene)", "Chlorobenzene", "Phosgene"], "A", "The structure shows two p-chlorophenyl rings attached to a –CH–CCl₃ bridge.", "This is the classic structure of p,p'-dichlorodiphenyltrichloroethane (DDT).", "B is hexachlorocyclohexane; C is a single ring; D is COCl₂."],
+    [45, "Swartz Reaction", "Which of the following reagents is NOT used in the Swartz reaction for synthesizing alkyl fluorides?", "", ["NaF", "AgF", "Hg₂F₂", "SbF₃"], "A", "The Swartz reaction uses heavy-metal fluorides such as AgF, Hg₂F₂, CoF₂, or SbF₃ to convert alkyl chlorides/bromides to fluorides.", "NaF is NOT used as a Swartz reagent due to poor solubility/lattice energy in typical organic media.", "B, C, and D are all classic Swartz reagents."],
+    [46, "Freon-12 Manufacture", "Freon-12 (CCl₂F₂) is generally manufactured from:", S.rxnScheme("CCl₄", "SbF₃ / HF", "Swartz rxn", "CCl₂F₂"), ["CH₄ by chlorination", "CCl₄ by Swartz reaction", "CHCl₃ by oxidation", "C₂H₆ by fluorination"], "B", "Freon-12 (dichlorodifluoromethane) is prepared industrially from carbon tetrachloride (CCl₄) via the Swartz reaction.", "Replacing two Cl atoms with F yields CCl₂F₂.", "A, C, and D do not represent the industrial synthesis of Freon-12."],
+    [47, "Polyhalogen Compounds (NCERT)", "Which compound was widely used after World War II for minimizing the spread of malaria?", "", ["CHCl₃", "Dichlorodiphenyltrichloroethane (DDT)", "CHI₃", "CCl₄"], "B", "After WWII, DDT saw massive global deployment to control mosquito populations and drastically reduce malaria and typhus.", "Later it was banned in many countries due to bioaccumulation in fatty tissues.", "A, C, and D are not antimalarial vector insecticides."],
+    [48, "Boiling Point Order", "Which of the following halogen compounds has the HIGHEST boiling point?", "", ["Bromoform (CHBr₃)", "CH₃Br", "CH₃Cl", "CH₂Br₂"], "A", "For alkyl halides, boiling point increases with molecular mass and surface area because van der Waals (London dispersion) forces grow stronger.", "CHBr₃ has 3 heavy bromine atoms and the highest molar mass, so it has the highest boiling point.", "B, C, and D all have significantly lower molar masses."],
+    [49, "Sandmeyer Reaction", "The reaction C₆H₅–N₂⁺Cl⁻ + CuCl/HCl → C₆H₅–Cl + N₂ is known as:", S.benzeneRxn("N₂⁺Cl⁻", "", "", "CuCl / HCl", "Δ", "C₆H₅–Cl"), ["Gattermann reaction", "Sandmeyer reaction", "Wurtz reaction", "Finkelstein reaction"], "B", "Replacing the diazonium group (–N₂⁺) using cuprous halide (CuCl/HCl or CuBr/HBr) is the Sandmeyer reaction.", "N₂ gas is evolved as a super leaving group.", "A uses copper powder (Cu/HCl); C couples alkyl halides; D is halogen exchange."],
+    [50, "Diazotization + Sandmeyer", "Aniline reacts with NaNO₂/HCl (0–5°C) to give A, which on treatment with CuCl/HCl gives B. Final product B is:", S.benzeneRxn("NH₂", "", "", "1. NaNO₂/HCl", "2. CuCl/HCl", "B"), ["Phenol", "Benzene", "Nitrobenzene", "Chlorobenzene"], "D", "NaNO₂/HCl at 0–5°C converts aniline to benzenediazonium chloride (A).", "CuCl/HCl (Sandmeyer reaction) replaces –N₂⁺Cl⁻ with –Cl to give chlorobenzene (B).", "A uses warm H₂O; B uses H₃PO₂; C is not formed."],
+    [51, "Multi-step Aromatic Synthesis", "Which is the best reaction sequence for converting benzene to m-chloroethylbenzene?", S.benzeneRxn("", "", "", "Sequence ?", "", "m-Cl-C₆H₄-Et"), ["1. EtCl/AlCl₃ 2. Cl₂/FeCl₃", "1. Cl₂/FeCl₃ 2. EtCl/AlCl₃", "1. Cl₂/hν 2. NaOH", "1. CH₃COCl/AlCl₃ 2. Cl₂/FeCl₃ 3. Wolff-Kishner"], "D", "An ethyl group is o,p-directing, so installing it first would give o/p-chloroethylbenzene.", "To get the meta isomer, first install the meta-directing acyl group (–COCH₃), then chlorinate (gives m-chloroacetophenone), and finally reduce –CO– to –CH₂– via Wolff-Kishner/Clemmensen.", "A and B give mostly o/p isomers; C is not a valid synthesis."],
+    [52, "Benzylic Chlorination & Hydrolysis", "Toluene + Cl₂/hν → C₇H₇Cl. Subsequent reaction with aq. KOH gives the major product:", S.benzeneRxn("CH₃", "", "", "1. Cl₂/hν", "2. aq. KOH", "Major"), ["o-cresol", "p-cresol", "Benzyl alcohol (Ph–CH₂OH)", "Benzoic acid"], "C", "Cl₂/hν causes side-chain free radical chlorination of toluene to benzyl chloride (Ph–CH₂Cl).", "Aqueous KOH performs nucleophilic substitution (–Cl → –OH), yielding benzyl alcohol.", "A and B are ring-substituted phenols; D requires strong oxidation."],
+    [53, "Aromatic Interconversion", "To convert a phenol/bromophenol derivative to benzene, then to cyclohexane, and bromobenzene, the correct reagent set is:", "", ["NaOH, KMnO₄, HBr", "HCl, Cl₂, AlCl₃", "Zn dust, H₂/Ni, Br₂/FeBr₃", "NaNH₂, O₃, H₂O"], "C", "Zn dust/Δ reduces phenol to benzene. H₂/Ni reduces benzene to cyclohexane. Br₂/FeBr₃ brominates benzene to bromobenzene.", "Each reagent matches its classic textbook transformation.", "A, B, and D contain incorrect or oxidizing reagents."],
+    [54, "SNAr Substitution", "A 2-bromo-1,3-dinitro/1-bromo-2,4-dinitrobenzene derivative reacts with the thiolate nucleophile (CH₃)₂CH–CH₂–S⁻. What occurs?", S.benzeneRxn("NO₂", "Br", "NO₂", "R-S⁻", "SNAr", "X"), ["Elimination", "Friedel-Crafts alkylation", "No reaction", "SNAr replacement of Br by –S–CH₂CH(CH₃)₂"], "D", "Strongly electron-withdrawing –NO₂ groups at ortho/para positions stabilize the anionic Meisenheimer complex.", "The potent thiolate nucleophile cleanly displaces Br via SNAr.", "A, B, and C do not occur under these conditions."],
+    [55, "Excess Benzylic Chlorination", "Ph₂CH–C₆H₄–CH₃ reacts with excess Cl₂/hν. What is the major product?", S.rxnScheme("Ph₂CH-C₆H₄-CH₃", "Excess Cl₂ / hν", "Benzylic", "Product"), ["Ring chlorination only", "Chlorination at both benzylic C–H and –CH₃ → –CCl₃", "No reaction", "Reduction"], "B", "Under free radical conditions (excess Cl₂/hν), all benzylic hydrogens are systematically replaced by chlorine.", "Thus Ph₂CH– becomes Ph₂C(Cl)– and –CH₃ becomes –CCl₃.", "A requires a Lewis acid catalyst (FeCl₃), not hν."],
+    [56, "Sandmeyer Reaction", "Benzenediazonium chloride + CuCl/HCl/Δ → Chlorobenzene + N₂ + CuCl is called:", S.benzeneRxn("N₂⁺Cl⁻", "", "", "CuCl / HCl", "Δ", "Ph–Cl + N₂"), ["Sandmeyer reaction", "Gattermann reaction", "Balz-Schiemann reaction", "Etard reaction"], "A", "Using cuprous salts (CuCl/HCl) to replace –N₂⁺ is the Sandmeyer reaction.", "N₂ escapes as a gas, driving the reaction forward.", "B uses Cu powder; C makes fluorobenzene; D oxidizes toluene to benzaldehyde."],
+    [57, "ESR of Toluene", "Toluene reacts with Cl₂ in the presence of FeCl₃ (dark) to give:", S.benzeneRxn("CH₃", "", "", "Cl₂ / FeCl₃", "dark", "Product"), ["Benzyl chloride", "Benzal chloride", "m-chlorotoluene", "o- and p-chlorotoluene"], "D", "In the presence of FeCl₃ (Lewis acid), Cl₂ performs electrophilic aromatic substitution (ESR).", "Since –CH₃ is an o,p-directing activating group (+H/+I), a mixture of o- and p-chlorotoluene forms.", "A and B occur in light (hν); C ignores –CH₃ directing power."],
+    [58, "Activated Ring ESR", "N-Phenylphthalimide reacts with Br₂ (1 mol)/Fe. Where does bromination occur selectively?", S.rxnScheme("N-Phenylphthalimide", "Br₂ (1 mol) / Fe", "ESR", "Major"), ["On the phthalimide ring", "At the meta position of N-phenyl", "At the activated para position of the N-phenyl ring", "No reaction"], "C", "The phthalimide ring is strongly deactivated by two carbonyl groups (–C=O).", "The N-phenyl ring is activated by the amide nitrogen lone pair (+M) and directs Br⁺ to the less sterically hindered para position.", "A is deactivated; B is wrong orientation."],
+    [59, "Acetanilide Bromination Type", "Acetanilide + Br₂/Fe → p-bromoacetanilide is an example of:", S.benzeneRxn("NHCOCH₃", "", "", "Br₂ / Fe", "", "p-Br-acetanilide"), ["Nucleophilic substitution", "Free radical substitution", "Elimination", "Electrophilic Aromatic Substitution (ESR/EAS)"], "D", "Fe generates the electrophile Br⁺, which attacks the activated aromatic ring of acetanilide.", "Hence it is a classic Electrophilic Aromatic Substitution (ESR/EAS).", "A, B, and C do not describe Br₂/Fe aromatic bromination."],
+    [60, "ESR of Benzotrichloride", "Benzotrichloride (Ph–CCl₃) reacts with Cl₂/Fe to give which major product?", S.benzeneRxn("CCl₃", "", "", "Cl₂ / Fe", "ESR", "Major"), ["m-chlorobenzotrichloride", "p-chlorobenzotrichloride", "o-chlorobenzotrichloride", "Benzyl chloride"], "A", "The –CCl₃ group is strongly electron-withdrawing (–I and reverse hyperconjugation), making it a meta-directing deactivating group.", "Therefore, electrophilic chlorination occurs predominantly at the meta position.", "B and C are o/p products; D is unrelated."],
+    [61, "4-Step Aromatic Sequence", "Nitrobenzene → (1) Br₂/FeBr₃ → (2) H₂/Ni → (3) NaNO₂+HCl (0–5°C) → (4) CuCl → End product S is:", S.benzeneRxn("NO₂", "", "", "1.Br₂/Fe 2.H₂/Ni", "3.NaNO₂/HCl 4.CuCl", "S"), ["1-bromo-3-chlorobenzene", "1-bromo-4-chlorobenzene", "1-bromo-2-chlorobenzene", "Chlorobenzene"], "A", "–NO₂ directs Br to the meta position (m-bromonitrobenzene). H₂/Ni reduces –NO₂ to –NH₂. Diazotization + CuCl converts –NH₂ to –Cl.", "Final product S is 1-bromo-3-chlorobenzene.", "B and C misplace the substituent orientation; D loses Br."],
+    [62, "ESR of m-Dichlorobenzene", "m-Dichlorobenzene reacts with SO₃/H₂SO₄ (sulfonation) to give which major product?", S.benzeneRxn("Cl", "", "Cl (meta)", "SO₃ / H₂SO₄", "", "Major"), ["3,5-dichlorobenzenesulfonic acid", "2,6-dichlorobenzenesulfonic acid", "2,4-dichlorobenzenesulfonic acid", "No reaction"], "C", "Both –Cl atoms are o,p-directors. The positions activated by both –Cl groups are C2, C4, and C6.", "Because C2 is sterically crowded between both chlorines, sulfonation strongly favors C4 (2,4-dichlorobenzenesulfonic acid).", "A is deactivated meta position; B is too hindered."],
+    [63, "Role of HNO₃ in Iodination", "In the iodination of benzene (C₆H₆ + I₂ ⇌ C₆H₅I + HI), what is the function of adding HNO₃?", S.rxnScheme("C₆H₆ + I₂", "HNO₃", "", "C₆H₅I + H₂O + NO₂"), ["Oxidizes HI back to I₂ to prevent the reverse reaction", "Acts as a Lewis acid catalyst", "Generates NO₂⁺ electrophile", "Neutralizes benzene"], "A", "Iodination of benzene is reversible because the byproduct HI is a strong reducing agent that reduces C₆H₅I back to benzene.", "Oxidizing agents like HNO₃ or HIO₃ oxidize HI back to I₂, driving the reaction forward.", "B, C, and D do not explain why HNO₃ is added."],
+    [64, "ESR with Two Meta Directors", "Bromination of m-nitrobenzenesulfonic acid (Br₂, FeBr₃, Δ) gives which major product?", S.benzeneRxn("SO₃H", "", "NO₂ (meta)", "Br₂ / FeBr₃", "Δ", "Major"), ["5-bromo-3-nitrobenzenesulfonic acid", "2-bromo-5-nitrobenzenesulfonic acid", "4-bromo-3-nitrobenzenesulfonic acid", "No reaction"], "A", "Both –NO₂ and –SO₃H are meta-directing groups, and they reinforce each other at C5.", "Therefore, Br⁺ enters the C5 position to yield 5-bromo-3-nitrobenzenesulfonic acid.", "B and C place Br at deactivated o/p positions."],
+    [65, "Stability of Wheland Intermediate", "Which substituent provides the greatest resonance (+M) stabilization to the intermediate carbocation (Wheland intermediate) in ESR?", "", ["–Cl", "–CH₃", "–OH", "–NO₂"], "C", "Groups with lone pairs on oxygen/nitrogen strongly donate electron density via +M resonance.", "–OH is a much stronger +M donor than –CH₃ (+H/+I) or –Cl (–I > +M).", "A deactivates overall; B has no +M; D is strongly deactivating."],
+    [66, "Substituted Benzene + AlCl₃", "Anisole/substituted benzene reacts with AlCl₃/Δ (Friedel-Crafts / Fries-type rearrangement) to give major product A:", S.benzeneRxn("OCH₃", "", "", "AlCl₃ / Δ", "", "A"), ["Ortho/para substituted major product A", "Meta product only", "Benzene only", "No reaction"], "A", "Alkoxy (–OR) groups are strongly activating o,p-directors due to +M resonance of oxygen.", "Hence electrophilic substitution/rearrangement proceeds predominantly at the ortho/para positions.", "B ignores +M directing; C and D are incorrect."],
+    [67, "ESR of Cyanobenzene Derivative", "A p-cyanobenzaldehyde / cyanobenzene derivative reacts with Br₂/Fe to give major product Z:", S.benzeneRxn("CN", "", "", "Br₂ / Fe", "ESR", "Z"), ["Meta to –CN (less hindered activated site)", "Ortho to –CN only", "Reduction product", "No reaction"], "A", "The –CN group is a strong meta-director (–M, –I).", "Br⁺ attacks the position directed meta to –CN.", "B, C, and D contradict the directing rule of –CN."],
+    [68, "Benzylic Bromination of Ethylbenzene", "Bromination of ethylbenzene in the presence of light (Br₂/hν) gives:", S.benzeneRxn("CH₂CH₃", "", "", "Br₂ / hν", "", "Product"), ["o-bromoethylbenzene", "p-bromoethylbenzene", "1-bromo-1-phenylethane", "2-bromo-1-phenylethane"], "C", "Under light (hν), free radical substitution occurs at the side chain, selectively at the benzylic carbon (resonance-stabilized 2° benzylic radical).", "Thus 1-bromo-1-phenylethane is the major product.", "A and B are ring ESR products; D forms a less stable 1° non-benzylic radical."],
+    [69, "ESR of p-Chlorotoluene", "p-Chlorotoluene undergoes nitration (HNO₃/H₂SO₄). The major product is:", S.benzeneRxn("CH₃", "", "Cl (para)", "HNO₃ / H₂SO₄", "", "Major"), ["4-chloro-2-nitrotoluene (–CH₃ directs ortho over –Cl)", "4-chloro-3-nitrotoluene", "2-chloro-4-nitrotoluene", "No reaction"], "A", "In ESR competition, an activating group (–CH₃) dominates over a deactivating group (–Cl).", "Therefore, –NO₂ enters ortho to –CH₃, forming 4-chloro-2-nitrotoluene.", "B is directed by –Cl; C rearranges existing groups."],
+    [70, "Aromatic Synthesis Planning", "Which is the best sequence for converting benzene into a meta-nitro-chlorobenzene / bromochloronitrobenzene derivative?", "", ["Chlorination first, then nitration", "Reduction first", "Install –NO₂ (meta-director) first, then halogenate", "Use NaOH"], "C", "Because –NO₂ is a meta-director and –Cl is an o,p-director, order of introduction dictates the regioisomer.", "Installing –NO₂ first ensures subsequent halogenation goes exclusively meta.", "A gives o/p-chloronitrobenzene."],
+    [71, "Sulfonation-Blocking Strategy", "4-Bromobenzenesulfonic acid undergoes (1) Cl₂/Fe, Δ, followed by (2) H⁺/H₂O (desulfonation). Product Z is:", S.benzeneRxn("SO₃H", "", "Br (para)", "1.Cl₂/Fe", "2.H⁺/H₂O", "Z"), ["4-bromo-2-chlorobenzene / 1-bromo-3-chlorobenzene", "p-bromochlorobenzene", "Bromobenzene", "Chlorobenzene"], "A", "–SO₃H directs meta (C2), while –Br directs ortho to itself (C2/C6)—Wait: C2 is meta to SO₃H and ortho to Br? Actually C3 is ortho to Br and meta to SO₃H. Wait, numbering from Br/Cl gives 1-bromo-3-chlorobenzene!", "After desulfonation (H⁺/H₂O), the temporary –SO₃H group leaves, leaving the halogen substitution pattern intact (1-bromo-3-chlorobenzene).", "B, C, and D do not follow the blocking/desulfonation outcome."],
+    [72, "Synthesis of p-Nitroanisole", "Which is the best method for synthesizing p-nitroanisole (CH₃O–C₆H₄–NO₂)?", "", ["Nitration of benzene then NaOH", "Aniline + HBr", "p-chloronitrobenzene + HCl", "Nitration of anisole (or p-chloronitrobenzene + CH₃ONa via SNAr)"], "D", "p-Nitroanisole is cleanly synthesized by either nitration of anisole (separating para) or SNAr of p-chloronitrobenzene with CH₃ONa.", "Both give the para-substituted nitroanisole efficiently.", "A, B, and C do not yield p-nitroanisole."],
+    [73, "Directing Effect of –Cl", "In electrophilic aromatic substitution (ESR) of chlorobenzene, the chloro group:", "", ["Strongly activates the ring", "Gives meta-substituted product", "Deactivates the ring (–I) yet gives ortho/para substituted product (+M)", "Blocks all reactions"], "C", "Chlorine is an unusual substituent: its –I effect withdraws electrons (deactivating), while its +M resonance stabilizes o/p Wheland intermediates.", "Thus chlorobenzene reacts slower than benzene but directs ortho/para.", "A is false; B is wrong orientation; D is false."],
+    [74, "SNAr with Alkoxide", "2,4-Dinitrochlorobenzene reacts with C₂H₅ONa to give product P:", S.benzeneRxn("Cl", "NO₂", "NO₂", "C₂H₅ONa", "SNAr", "P"), ["SNAr displacement of Cl by –OC₂H₅", "No reaction", "Reduction of –NO₂", "Elimination"], "A", "Two –NO₂ groups (at o and p) strongly stabilize the negative charge of the Meisenheimer complex.", "Ethoxide (C₂H₅O⁻) rapidly replaces Cl via SNAr to form 2,4-dinitrophenetole.", "B, C, and D do not occur."],
+    [75, "SNAr Hydrolysis Rate", "Which of the following compounds undergoes hydrolysis most readily by aqueous NaOH?", "", ["Chlorobenzene", "p-nitrochlorobenzene", "2,4-dinitrochlorobenzene", "2,4,6-trinitrochlorobenzene (Picryl chloride)"], "D", "More electron-withdrawing –NO₂ groups at o/p positions → greater stabilization of the carbanion intermediate → much faster SNAr.", "2,4,6-Trinitrochlorobenzene has three –NO₂ groups and hydrolyzes rapidly even with warm water.", "A, B, and C have fewer –NO₂ groups."],
+    [76, "SNAr with Amine", "1-Bromo-2,4-dinitrobenzene reacts with an amine (R–NH₂) via:", S.benzeneRxn("Br", "NO₂", "NO₂", "R–NH₂", "SNAr", "Product"), ["SNAr substitution of Br by –NHR", "Free radical substitution", "Oxidation", "E2 elimination"], "A", "The amine acts as a nucleophile and attacks the carbon bearing Br, activated by two o/p –NO₂ groups.", "This yields the substituted 2,4-dinitroaniline derivative.", "B, C, and D are incorrect mechanisms."],
+    [77, "Selective SNAr of F vs Cl", "A 2,4-difluoro-1-chlorobenzene derivative reacts with KSH/Δ. Which halogen is displaced selectively?", S.benzeneRxn("Cl", "F", "F", "KSH / Δ", "SNAr", "Product"), ["Selective SNAr displacement of F", "Selective displacement of Cl", "No reaction", "Ring opening"], "A", "In SNAr, the rate-determining step is nucleophilic attack (forming the Meisenheimer complex). The high electronegativity of F stabilizes this step strongly.", "Therefore, reactivity order in SNAr is F ≫ Cl > Br > I.", "B assumes SN2 leaving group order; C and D are wrong."],
+    [78, "Grignard Formation", "p-Nitrofluorobenzene reacts with Mg in dry ether to give product A:", S.benzeneRxn("F", "", "NO₂", "Mg / dry ether", "", "A"), ["Grignard / organomagnesium product A", "Alkane", "Alcohol", "No reaction"], "A", "Aryl halides react with Mg in dry ether to form arylmagnesium halides (Ar–MgX).", "Note: in general JEE/NEET HW keys, this is labeled as product A.", "B, C, and D do not match."],
+    [79, "SNAr Mechanism Identification", "The hydrolysis of 2,4-dinitrochlorobenzene with dil. NaOH/Δ proceeds through which mechanism?", S.benzeneRxn("Cl", "NO₂", "NO₂", "dil. NaOH", "Δ", "2,4-dinitrophenol"), ["Free radical substitution", "Nucleophilic aromatic substitution (SNAr)", "Electrophilic substitution", "E1 elimination"], "B", "Two o/p –NO₂ groups activate the ring toward nucleophilic attack by OH⁻.", "It proceeds via the addition-elimination (SNAr / Meisenheimer complex) mechanism.", "A, C, and D are incorrect."],
+    [80, "SNAr Reactivity Order", "Arrange chloronitrobenzenes in decreasing order of reactivity towards NaOEt/EtOH: (I) m-nitro, (II) p-nitro, (III) 2,4-dinitrochlorobenzene.", "", ["I > II > III", "II > III > I", "III > II > I", "III > I > II"], "C", "SNAr is accelerated by –NO₂ groups at ortho and para positions (resonance stabilization). Meta –NO₂ provides only weak –I stabilization.", "Thus 2,4-dinitro (III) > p-nitro (II) > m-nitro (I).", "A, B, and D misrank the resonance effect."],
+    [81, "Regioselective SNAr", "2,4-Difluoronitrobenzene reacts with Me₂NH in DMF to give product F via:", S.benzeneRxn("NO₂", "F (ortho)", "F (para)", "Me₂NH / DMF", "SNAr", "F"), ["Displacement of ortho-F", "Displacement of meta-F", "No reaction", "Reduction"], "A", "The ortho-F (and para-F) is activated by –NO₂, with ortho attack favored per the answer key.", "Thus selective SNAr yields the ortho-dimethylamino derivative.", "B, C, and D are incorrect."],
+    [82, "Best Reactants for m-Bromonitrobenzene", "Which pair of reactants is best for preparing m-bromonitrobenzene?", "", ["C₆H₅NO₂ + Br₂, FeBr₃", "C₆H₅Br + HNO₃, H₂SO₄", "C₆H₆ + Br₂ + H₂O", "Aniline + Br₂"], "A", "–NO₂ is a meta-director, so brominating nitrobenzene gives m-bromonitrobenzene cleanly.", "If you nitrate bromobenzene (B), you get o- and p-bromonitrobenzene instead.", "B gives o/p; C gives no reaction; D gives 2,4,6-tribromoaniline."],
+    [83, "SNAr Ether Synthesis", "4-Methylphenol + 4-chloronitrobenzene + NaOH/DMSO (90°C) gives which major product?", S.rxnScheme("p-Cresol + p-Cl-PhNO₂", "NaOH / DMSO", "90°C", "Product"), ["Biphenyl", "Diaryl ether (SNAr product)", "No reaction", "Alkyne"], "B", "NaOH deprotonates 4-methylphenol to the phenoxide nucleophile (ArO⁻).", "ArO⁻ performs SNAr on p-chloronitrobenzene to form a diaryl ether.", "A, C, and D are not formed."],
+    [84, "Benzyne Mechanism", "p-Bromotoluene reacts with NaNH₂/ether to give a mixture of p- and m-toluidine. What is the key intermediate?", S.benzyne(), ["Carbocation", "Free radical", "A benzyne species formed by elimination of HBr", "Carbene"], "C", "Strong base NaNH₂ eliminates HBr from p-bromotoluene to generate a strained, symmetric benzyne intermediate.", "NH₂⁻ can then add to either carbon of the triple bond, producing both p- and m-toluidine.", "A, B, and D do not explain the cine-substitution mixture."],
+    [85, "SNAr / Coupling of p-Bromonitrobenzene", "p-Bromonitrobenzene reacts with an acetylide anion (R–C≡C⁻) to give product X:", S.benzeneRxn("Br", "", "NO₂ (para)", "R–C≡C⁻", "SNAr", "X"), ["Substitution product X", "No reaction", "Benzene", "Alcohol"], "A", "The para –NO₂ group activates the aryl bromide towards nucleophilic substitution.", "Product X forms via replacement at the C–Br position.", "B, C, and D are incorrect."],
+    [86, "SNAr with Methoxide", "2,4-Dinitrochlorobenzene reacts with CH₃ONa to give product Y:", S.benzeneRxn("Cl", "NO₂", "NO₂", "CH₃ONa", "SNAr", "Y"), ["2,4-dinitroanisole (substitution of Cl by –OCH₃)", "No reaction", "Alkene", "Phenol"], "A", "Methoxide ion (CH₃O⁻) readily displaces Cl from the doubly activated 2,4-dinitrochlorobenzene ring.", "This produces 2,4-dinitroanisole.", "B, C, and D do not occur."],
+    [87, "Multi-Halogen SNAr", "1-Bromo-2-chloro-4-fluoro-5-nitrobenzene reacts with C₂H₅ONa (1 eq.). Which halogen is displaced first?", S.benzeneRxn("NO₂", "F (ortho)", "Br / Cl", "C₂H₅ONa", "SNAr", "Product"), ["F (ortho/para to NO₂) is displaced first", "Br is displaced first", "Cl is displaced first", "All three at once"], "A", "Fluorine is both the most reactive leaving group in SNAr and is positioned ortho to the strongly activating –NO₂ group.", "Therefore, –OC₂H₅ selectively replaces F first.", "B and C ignore the SNAr rate order F ≫ Cl > Br."],
+    [88, "Benzyne Elimination-Addition", "m-Bromoanisole reacts with NaNH₂/Δ to give major product A and reaction mechanism R:", S.benzyne(), ["m-anisidine / o-anisidine via elimination-addition (benzyne) mechanism", "p-anisidine via SN1", "No reaction", "Phenol via E1"], "A", "NaNH₂ induces elimination of HBr to form a benzyne intermediate, followed by addition of NH₃.", "This is the classic elimination-addition (benzyne) mechanism.", "B, C, and D are incorrect."],
+    [89, "SNAr Ranking", "Ranking aryl halides in increasing order of reactivity toward CH₃ONa/CH₃OH depends on:", "", ["Only size of halogen", "Ring activation by –CH₃", "Solvent boiling point", "Number and o/p position of electron-withdrawing groups (–NO₂) & F > Cl > Br > I"], "D", "SNAr reactivity increases dramatically with more –NO₂ groups at ortho/para positions and is fastest when the leaving group is fluorine.", "Hence option D correctly states the governing order.", "A, B, and C do not correctly explain SNAr reactivity."],
+    [90, "Most Reactive to aq. KOH", "Which compound is most reactive towards aqueous KOH?", "", ["Chlorobenzene", "p-nitrochlorobenzene", "2,4-dinitrochlorobenzene", "2,4,6-trinitrochlorobenzene"], "D", "With three –NO₂ groups at both ortho and para positions, the negative charge of the Meisenheimer intermediate is heavily delocalized.", "Therefore, 2,4,6-trinitrochlorobenzene is by far the most reactive.", "A, B, and C have 0, 1, and 2 –NO₂ groups respectively."],
+    [91, "Fluoronitrobenzenes SNAr Order", "Arrange the following fluoronitrobenzenes in increasing order of reactivity with CH₃O⁻: (I) m-nitro, (II) 2,4-dinitro, (III) p-nitrofluorobenzene.", "", ["II < III < I", "I < II < III", "III < I < II", "I < III < II"], "D", "Meta-nitro (I) only withdraws via –I (slowest). Para-nitro (III) stabilizes via –M. 2,4-Dinitro (II) has two o/p –NO₂ groups (fastest).", "Increasing order: I < III < II.", "A, B, and C misorder the activating effect of –NO₂."],
+    [92, "Nitration + SNAr Sequence", "p-Chloromethoxybenzene undergoes HNO₃/H₂SO₄ to give A, followed by CH₃ONa/Δ to give B. The final product is:", S.benzeneRxn("OCH₃", "", "Cl (para)", "1.HNO₃/H₂SO₄", "2.CH₃ONa/Δ", "B"), ["Benzene", "Chlorobenzene", "2,4-dimethoxy/methoxynitrobenzene (SNAr displacement of Cl)", "No reaction"], "C", "Nitration installs –NO₂ ortho to –OCH₃ (meta to –Cl). Wait—if –NO₂ is ortho to Cl, CH₃ONa displaces Cl by –OCH₃.", "The final product is the dimethoxy-nitrobenzene derivative (C).", "A, B, and D are incorrect."],
+    [93, "Most Reactive for SNAr", "Which of the following is the most reactive compound for Nucleophilic Aromatic Substitution (SNAr)?", "", ["Chlorobenzene", "o-nitrochlorobenzene", "2,4-dinitrochlorobenzene", "Picryl chloride (2,4,6-trinitrochlorobenzene)"], "D", "Picryl chloride possesses three strongly electron-withdrawing –NO₂ groups at the two ortho and one para positions.", "It is extremely reactive towards SNAr, hydrolyzing rapidly in warm water.", "A, B, and C are less activated."],
+    [94, "Industrial Dow-Type Hydrolysis", "2,4-Dinitrochlorobenzene reacts with (i) NaOH, 368 K followed by (ii) H⁺ to give the major product:", S.benzeneRxn("Cl", "NO₂", "NO₂", "1.NaOH, 368K", "2.H⁺", "Major"), ["2,4-dinitrophenol", "Chlorobenzene", "Benzene", "Aniline"], "A", "SNAr replaces Cl with OH⁻ to form the sodium salt of 2,4-dinitrophenol.", "Acidification (H⁺) protonates it to give 2,4-dinitrophenol.", "B, C, and D do not contain the –OH group."],
+    [95, "Hydrolysis with aq. NaOH", "Which chloroderivative of benzene undergoes hydrolysis most readily with aqueous NaOH?", "", ["Chlorobenzene", "2,4,6-trinitrochlorobenzene", "p-nitrochlorobenzene", "m-nitrochlorobenzene"], "B", "Maximum stabilization of the Meisenheimer complex occurs with three –NO₂ groups at 2, 4, and 6 positions.", "Hence 2,4,6-trinitrochlorobenzene undergoes hydrolysis most readily.", "A, C, and D require much harsher conditions."]
+  ];
+
+  const QUESTIONS = RAW.map(r => ({
+    id: r[0], topic: r[1], stem: r[2], svg: r[3], options: r[4], ans: r[5],
+    theory: r[6], mechanism: r[7], distractors: r[8]
+  }));
+
+  // -------- State & Persistence --------
+  const DEFAULT_STATE = {
+    answers: {},      // { [id]: "A"|"B"|"C"|"D" }
+    marked: {},       // { [id]: true }
+    mode: "focus",    // "focus" | "all"
+    currentIndex: 0,  // 0..94
+    theme: "light",
+    filter: "all",
+    search: ""
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return Object.assign({}, DEFAULT_STATE, JSON.parse(saved));
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_STATE);
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // -------- DOM Refs --------
+  const $quizHost = document.getElementById("quizHost");
+  const $statAttempted = document.getElementById("statAttempted");
+  const $statCorrect = document.getElementById("statCorrect");
+  const $statWrong = document.getElementById("statWrong");
+  const $statAcc = document.getElementById("statAcc");
+  const $progCorrect = document.getElementById("progCorrect");
+  const $progWrong = document.getElementById("progWrong");
+  const $btnMode = document.getElementById("btnMode");
+  const $btnTheme = document.getElementById("btnTheme");
+  const $btnDrawer = document.getElementById("btnDrawer");
+  const $btnCloseDrawer = document.getElementById("btnCloseDrawer");
+  const $drawer = document.getElementById("navDrawer");
+  const $drawerBackdrop = document.getElementById("drawerBackdrop");
+  const $drawerGrid = document.getElementById("drawerGrid");
+  const $searchInput = document.getElementById("searchInput");
+  const $filterPills = document.getElementById("filterPills");
+  const $btnReset = document.getElementById("btnReset");
+  const $resetModal = document.getElementById("resetModal");
+  const $btnCancelReset = document.getElementById("btnCancelReset");
+  const $btnConfirmReset = document.getElementById("btnConfirmReset");
+
+  // -------- Theme --------
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    $btnTheme.textContent = state.theme === "dark" ? "☀️" : "🌙";
+  }
+
+  // -------- Filtering --------
+  function getFilteredQuestions() {
+    const q = (state.search || "").trim().toLowerCase();
+    return QUESTIONS.filter(item => {
+      const picked = state.answers[item.id];
+      const isCorrect = picked === item.ans;
+      const isWrong = picked && picked !== item.ans;
+      const isMarked = !!state.marked[item.id];
+
+      if (state.filter === "unattempted" && picked) return false;
+      if (state.filter === "wrong" && !isWrong) return false;
+      if (state.filter === "marked" && !isMarked) return false;
+
+      if (q) {
+        const hay = `q${item.id} ${item.id} ${item.topic} ${item.stem} ${item.options.join(" ")} ${item.theory}`.toLowerCase();
+        return hay.includes(q);
+      }
+      return true;
+    });
+  }
+
+  // -------- Stats Update --------
+  function updateStats() {
+    let attempted = 0, correct = 0, wrong = 0;
+    for (const item of QUESTIONS) {
+      const p = state.answers[item.id];
+      if (p) {
+        attempted++;
+        if (p === item.ans) correct++;
+        else wrong++;
+      }
+    }
+    const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+    $statAttempted.textContent = `Attempted: ${attempted}/${QUESTIONS.length}`;
+    $statCorrect.textContent = `✓ ${correct}`;
+    $statWrong.textContent = `✗ ${wrong}`;
+    $statAcc.textContent = `Acc: ${acc}%`;
+    $progCorrect.style.width = `${(correct / QUESTIONS.length) * 100}%`;
+    $progWrong.style.width = `${(wrong / QUESTIONS.length) * 100}%`;
+    $btnMode.textContent = state.mode === "focus" ? "All Qs Mode" : "Focus Mode";
+  }
+
+  // -------- Render Single Card --------
+  function renderCardHTML(item, showFocusNav) {
+    const picked = state.answers[item.id];
+    const isLocked = !!picked;
+    const isCorrect = picked === item.ans;
+    const isMarked = !!state.marked[item.id];
+    const letters = ["A", "B", "C", "D"];
+
+    const statusBadge = isLocked
+      ? (isCorrect ? `<span class="q-status ok">Correct</span>` : `<span class="q-status bad">Incorrect (Ans: ${item.ans})</span>`)
+      : "";
+    const markBadge = isMarked ? `<span class="q-status rev">Marked</span>` : "";
+
+    const optsHTML = item.options.map((txt, idx) => {
+      const key = letters[idx];
+      let cls = "opt-btn";
+      if (isLocked) {
+        cls += " locked";
+        if (key === picked && isCorrect) cls += " selected-correct";
+        else if (key === picked && !isCorrect) cls += " selected-wrong";
+        else if (key === item.ans) cls += " reveal-correct";
+      }
+      return `
+        <button class="${cls}" data-qid="${item.id}" data-key="${key}" ${isLocked ? "disabled" : ""}>
+          <span class="opt-key">${key}</span>
+          <span>${txt}</span>
+        </button>`;
+    }).join("");
+
+    const expHTML = isLocked ? `
+      <div class="exp-panel">
+        <div class="exp-head">
+          <span>Detailed Explanation — Answer: ${item.ans}</span>
+          <span>${isCorrect ? "✓ Well done!" : "✗ Review Concept"}</span>
+        </div>
+        <div class="exp-body">
+          <div class="exp-sec">
+            <div class="exp-sec-title">(a) Core Concept / Theory</div>
+            <p>${item.theory}</p>
+          </div>
+          <div class="exp-sec">
+            <div class="exp-sec-title">(b) Step-by-Step Mechanism / Solution</div>
+            <p>${item.mechanism}</p>
+          </div>
+          <div class="exp-sec">
+            <div class="exp-sec-title">(c) Distractor Analysis</div>
+            <p>${item.distractors}</p>
+          </div>
+        </div>
+      </div>` : "";
+
+    const focusFooter = showFocusNav ? `
+      <div class="focus-nav">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="btnPrev" ${state.currentIndex <= 0 ? "disabled" : ""}>← Prev</button>
+          <button class="btn ${isMarked ? "marked" : ""}" id="btnMark" data-qid="${item.id}">
+            ${isMarked ? "★ Marked" : "☆ Mark for Review"}
+          </button>
+          <button class="btn primary" id="btnNext" ${state.currentIndex >= QUESTIONS.length - 1 ? "disabled" : ""}>Next →</button>
+        </div>
+        <div class="kbd-hint">Keys: <kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>←</kbd><kbd>→</kbd> nav · <kbd>M</kbd> mark</div>
+      </div>` : "";
+
+    return `
+      <article class="q-card" id="qcard-${item.id}">
+        <div class="q-head">
+          <div class="q-meta">
+            <span class="q-num">Q${item.id}</span>
+            <span class="q-topic">${item.topic}</span>
+            ${statusBadge}
+            ${markBadge}
+          </div>
+          ${!showFocusNav ? `<button class="btn ${isMarked ? "marked" : ""}" data-mark="${item.id}">${isMarked ? "★ Marked" : "☆ Mark"}</button>` : ""}
+        </div>
+        <div class="q-stem">${item.stem}</div>
+        ${item.svg ? `<div class="q-diagram">${item.svg}</div>` : ""}
+        <div class="options-grid">${optsHTML}</div>
+        ${expHTML}
+        ${focusFooter}
+      </article>`;
+  }
+
+  // -------- Render Main Quiz Area --------
+  function render() {
+    updateStats();
+    renderDrawerGrid();
+
+    const list = getFilteredQuestions();
+    if (!list.length) {
+      $quizHost.innerHTML = `<div class="empty-state"><h3>No matching questions</h3><p>Try clearing your search or switching the status filter pill.</p></div>`;
+      return;
+    }
+
+    if (state.mode === "focus") {
+      const current = QUESTIONS[state.currentIndex] || QUESTIONS[0];
+      $quizHost.innerHTML = renderCardHTML(current, true);
+    } else {
+      $quizHost.innerHTML = list.map(item => renderCardHTML(item, false)).join("");
+    }
+  }
+
+  // -------- Navigator Drawer --------
+  function renderDrawerGrid() {
+    $drawerGrid.innerHTML = QUESTIONS.map((item, idx) => {
+      const p = state.answers[item.id];
+      let cls = "nav-tile";
+      if (p) cls += (p === item.ans ? " ok" : " bad");
+      if (state.marked[item.id]) cls += " marked";
+      if (state.mode === "focus" && idx === state.currentIndex) cls += " current";
+      return `<button class="${cls}" data-jump="${idx}" title="Q${item.id}: ${item.topic}">${item.id}</button>`;
+    }).join("");
+  }
+
+  function openDrawer() {
+    $drawer.classList.add("open");
+    $drawerBackdrop.classList.add("open");
+  }
+  function closeDrawer() {
+    $drawer.classList.remove("open");
+    $drawerBackdrop.classList.remove("open");
+  }
+
+  // -------- Actions --------
+  function selectOption(qid, key) {
+    if (state.answers[qid]) return;
+    state.answers[qid] = key;
+    saveState();
+    render();
+  }
+  function toggleMark(qid) {
+    if (state.marked[qid]) delete state.marked[qid];
+    else state.marked[qid] = true;
+    saveState();
+    render();
+  }
+  function jumpTo(idx) {
+    state.currentIndex = Math.max(0, Math.min(QUESTIONS.length - 1, idx));
+    saveState();
+    closeDrawer();
+    if (state.mode === "focus") {
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      render();
+      const el = document.getElementById(`qcard-${QUESTIONS[state.currentIndex].id}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // -------- Event Delegation --------
+  $quizHost.addEventListener("click", (e) => {
+    const opt = e.target.closest(".opt-btn");
+    if (opt && !opt.disabled) {
+      selectOption(Number(opt.dataset.qid), opt.dataset.key);
+      return;
+    }
+    const prev = e.target.closest("#btnPrev");
+    if (prev) { jumpTo(state.currentIndex - 1); return; }
+    const next = e.target.closest("#btnNext");
+    if (next) { jumpTo(state.currentIndex + 1); return; }
+    const markFocus = e.target.closest("#btnMark");
+    if (markFocus) { toggleMark(Number(markFocus.dataset.qid)); return; }
+    const markAll = e.target.closest("[data-mark]");
+    if (markAll) { toggleMark(Number(markAll.dataset.mark)); return; }
+  });
+
+  $drawerGrid.addEventListener("click", (e) => {
+    const tile = e.target.closest("[data-jump]");
+    if (tile) jumpTo(Number(tile.dataset.jump));
+  });
+
+  $btnMode.addEventListener("click", () => {
+    state.mode = state.mode === "focus" ? "all" : "focus";
+    saveState();
+    render();
+  });
+
+  $btnTheme.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    saveState();
+  });
+
+  $btnDrawer.addEventListener("click", openDrawer);
+  $btnCloseDrawer.addEventListener("click", closeDrawer);
+  $drawerBackdrop.addEventListener("click", closeDrawer);
+
+  $searchInput.value = state.search || "";
+  $searchInput.addEventListener("input", () => {
+    state.search = $searchInput.value;
+    if (state.mode === "focus" && state.search.trim()) state.mode = "all";
+    saveState();
+    render();
+  });
+
+  $filterPills.addEventListener("click", (e) => {
+    const pill = e.target.closest(".pill");
+    if (!pill) return;
+    $filterPills.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    state.filter = pill.dataset.filter;
+    if (state.filter !== "all" && state.mode === "focus") state.mode = "all";
+    saveState();
+    render();
+  });
+
+  // Reset Modal
+  $btnReset.addEventListener("click", () => $resetModal.classList.add("open"));
+  $btnCancelReset.addEventListener("click", () => $resetModal.classList.remove("open"));
+  $btnConfirmReset.addEventListener("click", () => {
+    state.answers = {};
+    state.marked = {};
+    state.currentIndex = 0;
+    state.filter = "all";
+    state.search = "";
+    $searchInput.value = "";
+    $filterPills.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "all"));
+    saveState();
+    $resetModal.classList.remove("open");
+    render();
+  });
+
+  // Keyboard Shortcuts
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (state.mode !== "focus") return;
+    const current = QUESTIONS[state.currentIndex];
+    if (!current) return;
+    const k = e.key.toLowerCase();
+    if (["1", "a"].includes(k)) selectOption(current.id, "A");
+    else if (["2", "b"].includes(k)) selectOption(current.id, "B");
+    else if (["3", "c"].includes(k)) selectOption(current.id, "C");
+    else if (["4", "d"].includes(k)) selectOption(current.id, "D");
+    else if (e.key === "ArrowLeft") jumpTo(state.currentIndex - 1);
+    else if (e.key === "ArrowRight") jumpTo(state.currentIndex + 1);
+    else if (k === "m") toggleMark(current.id);
+  });
+
+  // Init
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>
